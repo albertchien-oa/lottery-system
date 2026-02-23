@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>橘子蘋果兒童程式學苑 · 活動抽獎系統</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Noto+Sans+TC:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="app-wrapper">
+
+    <!-- ── Header ── -->
+    <header class="header">
+      <div class="header-inner">
+        <div class="header-logo">
+          <span class="logo-icon">🍊</span>
+          <span class="logo-icon">🍎</span>
+        </div>
+        <div class="header-title">
+          <div class="header-sub">ORANGE APPLE CODING ACADEMY</div>
+          <h1>橘子蘋果兒童程式學苑</h1>
+          <div class="header-tag">活動抽獎系統 · LUCKY DRAW</div>
+        </div>
+        <div class="header-logo">
+          <span class="logo-icon">💻</span>
+          <span class="logo-icon">⭐</span>
+        </div>
+      </div>
+      <div class="stats-bar">
+        <div class="stat-card">
+          <div class="stat-value" id="remaining-count">0</div>
+          <div class="stat-label">剩餘可抽人數</div>
+        </div>
+        <div class="stat-sep"></div>
+        <div class="stat-card">
+          <div class="stat-value" id="winner-count">0</div>
+          <div class="stat-label">累計得獎人數</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ── Main Layout ── -->
+    <main class="main-layout">
+
+      <!-- Left: Control Panel -->
+      <aside class="panel control-panel">
+        <div class="panel-header">
+          <span>⚙</span><span>抽獎控制台</span>
+        </div>
+
+        <!-- Import -->
+        <div class="section">
+          <div class="section-title">名單匯入</div>
+          <label class="upload-zone" for="file-input" id="upload-zone">
+            <div class="upload-icon">📂</div>
+            <div class="upload-text">點擊或拖放檔案</div>
+            <div class="upload-sub">支援 .csv 或 .txt</div>
+          </label>
+          <input type="file" id="file-input" accept=".csv,.txt" hidden>
+          <div class="import-status" id="import-status">尚未匯入名單</div>
+          <button class="btn btn-ghost btn-sm" id="clear-btn">🗑 清除所有資料</button>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Prize Settings -->
+        <div class="section">
+          <div class="section-title">獎項設定</div>
+          <div class="form-row">
+            <label class="form-label">獎項名稱</label>
+            <input class="form-input" type="text" id="prize-name" placeholder="例：頭獎、二獎" value="頭獎">
+          </div>
+          <div class="form-row">
+            <label class="form-label">抽出人數</label>
+            <input class="form-input" type="number" id="prize-count" value="1" min="1" max="500">
+          </div>
+        </div>
+
+        <!-- Draw Button -->
+        <button class="btn btn-primary btn-draw" id="draw-btn">
+          <span>🎰</span><span>開始抽獎</span>
+        </button>
+
+        <div class="divider"></div>
+
+        <!-- Export -->
+        <button class="btn btn-export" id="export-btn">
+          📊 匯出中獎名單 (.csv)
+        </button>
+      </aside>
+
+      <!-- Right: Display Panel -->
+      <section class="panel display-panel">
+        <div class="display-inner">
+
+          <!-- Idle State -->
+          <div class="d-state" id="idle-state">
+            <div class="idle-icon">🎯</div>
+            <div class="idle-title">準備就緒</div>
+            <div class="idle-desc">匯入名單後，設定獎項開始抽獎</div>
+          </div>
+
+          <!-- Rolling State -->
+          <div class="d-state hidden" id="rolling-state">
+            <div class="rolling-prize" id="rolling-prize"></div>
+            <div class="rolling-frame">
+              <div class="rolling-scanline"></div>
+              <div class="rolling-name" id="rolling-name">—</div>
+            </div>
+            <div class="rolling-caption">抽獎進行中 · · ·</div>
+          </div>
+
+          <!-- Result State -->
+          <div class="d-state hidden" id="result-state">
+            <div class="result-prize" id="result-prize"></div>
+            <div class="result-label">🏆 恭喜得獎！</div>
+            <div class="result-names" id="result-names"></div>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ── Winners Section ── -->
+    <section class="panel winners-panel">
+      <div class="winners-header">
+        <div class="panel-header">
+          <span>🏅</span><span>中獎紀錄</span>
+        </div>
+        <div class="winners-meta" id="winners-meta">共 0 位得獎者</div>
+      </div>
+      <div class="winners-list" id="winners-list">
+        <div class="empty-placeholder">尚無中獎紀錄</div>
+      </div>
+    </section>
+
+  </div><!-- .app-wrapper -->
+
+  <!-- External CDN Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+
+  <!-- App Modules -->
+  <script src="js/storage.js"></script>
+  <script src="js/lottery.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
